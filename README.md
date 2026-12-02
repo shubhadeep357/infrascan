@@ -483,8 +483,8 @@ Released under the **MIT License**. Built with PyTorch, Ultralytics YOLOv8, ONNX
 
 ### Engineered by Shubhadeep
 
-[![GitHub](https://img.shields.io/badge/GitHub-YOUR__GITHUB__USERNAME-181717?style=for-the-badge&logo=github)](https://github.com/shubhadeep357)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-YOUR__HANDLE-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/shubhadeep-saha1/)
+[![GitHub](https://img.shields.io/badge/GitHub-shubhadeep357-181717?style=for-the-badge&logo=github)](https://github.com/shubhadeep357)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Shubhadeep_Saha-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/shubhadeep-saha1/)
 
 <sub>If InfraScan helped or inspired you, consider giving the repo a star.</sub>
 
