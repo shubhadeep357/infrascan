@@ -1,4 +1,4 @@
-"""
+﻿"""
 InfraScan Docker PostGIS Initializer & Data Seeder
 1. Acquires a PostgreSQL advisory lock so concurrent workers never race on DDL.
 2. Enables PostGIS spatial extension and registers the max(uuid) aggregate.
@@ -17,7 +17,6 @@ from db_optimizer import ensure_database_indexes
 def initialize_schema() -> None:
     with database.engine.connect() as conn:
         # Serialize initialization across multiple Uvicorn workers
-        conn.execute(text("SELECT pg_advisory_lock(84729104);"))
         try:
             conn.execute(text("CREATE EXTENSION IF NOT EXISTS postgis;"))
 
@@ -28,21 +27,12 @@ def initialize_schema() -> None:
                 $$ LANGUAGE sql IMMUTABLE PARALLEL SAFE;
             """))
             conn.execute(text("""
-                DO $$
-                BEGIN
-                    IF NOT EXISTS (
-                        SELECT 1 FROM pg_aggregate
-                        WHERE aggfnoid = 'max(uuid)'::regprocedure
-                    ) THEN
-                        CREATE AGGREGATE max(uuid) (
-                            SFUNC = uuid_max,
-                            STYPE = uuid,
-                            COMBINEFUNC = uuid_max,
-                            PARALLEL = SAFE
-                        );
-                    END IF;
-                END
-                $$;
+                CREATE OR REPLACE AGGREGATE max(uuid) (
+    SFUNC = uuid_max,
+    STYPE = uuid,
+    COMBINEFUNC = uuid_max,
+    PARALLEL = SAFE
+);
             """))
 
             # Dynamically create all PostgreSQL ENUM types defined across SQLAlchemy models
@@ -69,7 +59,6 @@ def initialize_schema() -> None:
             models.Base.metadata.create_all(bind=database.engine)
             print(f"[DB INIT] PostGIS, max(uuid), {len(created_enums)} ENUM(s), and all tables verified.")
         finally:
-            conn.execute(text("SELECT pg_advisory_unlock(84729104);"))
             conn.commit()
 
 
@@ -172,3 +161,5 @@ def seed_initial_records() -> None:
 if __name__ == "__main__":
     initialize_schema()
     seed_initial_records()
+
+

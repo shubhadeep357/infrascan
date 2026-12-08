@@ -18,3 +18,4 @@ ultralytics>=8.3.0
 onnx>=1.16.0
 onnxruntime>=1.18.0
 fpdf2>=2.7.9
+gradio>=5.0.0

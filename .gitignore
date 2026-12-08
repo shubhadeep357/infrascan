@@ -1,29 +1,25 @@
-﻿.venv/
-infrascan_backend/venv/
-infrascan-frontend/node_modules/
-infrascan-frontend/dist/
-__pycache__/
-*.pyc
+﻿# Secrets & Credentials
 .env
-client_secret_*.json
-Rda200/
-rdd_yolo_dataset/
-SDNET2018/
-Concrete Crack Images for Classification/
-infrascan_backend/datasets/
-infrascan_backend/uploads/raw/*
-infrascan_backend/uploads/processed/*
-infrascan_backend/uploads/reports/*
-infrascan_backend/*.pt
-infrascan_backend/*.onnx
-infrascan_backend/*.onnx.data
-infrascan_backend/models_store/*
-!infrascan_backend/models_store/concrete_screening_resnet.pt
-!infrascan_backend/models_store/rdd2022_yolov8n.pt
-!infrascan_backend/attention_unet_int8.onnx
-infrascan_backend/runs/*
-!infrascan_backend/runs/detect/
-!infrascan_backend/runs/detect/runs_closeup/
-!infrascan_backend/runs/detect/runs_closeup/infrascan_crack500_cfd/
-!infrascan_backend/runs/detect/runs_closeup/infrascan_crack500_cfd/weights/
-!infrascan_backend/runs/detect/runs_closeup/infrascan_crack500_cfd/weights/best.pt
+.env.*
+*client_secret*.json
+
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Node & Frontend Builds
+node_modules/
+dist/
+
+# Datasets, Logs & Uploads
+datasets/
+uploads/
+runs/
+
+# Heavy ML Model Weights
+*.pt
+*.pth
+*.onnx.data
+models_store/

@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, status
+﻿from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, status
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -48,7 +48,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "https://infrascan.pages.dev"], allow_origin_regex=r"https://.*\.infrascan\.pages\.dev",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -940,3 +940,11 @@ def create_broadcast_alert(
         triggered_by=current_user.full_name
     )
     return {"message": "Safety alert broadcasted", "alert": alert}
+
+# Ensure ephemeral Hugging Face container upload folders always exist
+RAW_DIR.mkdir(parents=True, exist_ok=True)
+PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+
+@app.get("/")
+def root_status():
+    return {"service": "InfraScan AI Structural Inspection Engine", "status": "running", "health": "/health"}

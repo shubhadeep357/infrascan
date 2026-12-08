@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 import cv2
 import numpy as np
 
@@ -52,7 +52,7 @@ class RoadDistressDetector:
         if sel_road is not None:
             try:
                 self.road_model = YOLO(str(sel_road), task="detect")
-                _ = self.road_model(dummy, imgsz=512, verbose=False)
+                _ = self.road_model(dummy, imgsz=512, device="cpu", verbose=False)
                 self.is_custom_trained = True
                 print(f"[AI ENGINE] Loaded trained RDD2022 India Roadway model: {sel_road}")
             except Exception as e:
@@ -62,7 +62,7 @@ class RoadDistressDetector:
         if sel_closeup is not None:
             try:
                 self.closeup_model = YOLO(str(sel_closeup), task="detect")
-                _ = self.closeup_model(dummy, imgsz=512, verbose=False)
+                _ = self.closeup_model(dummy, imgsz=512, device="cpu", verbose=False)
                 self.is_custom_trained = True
                 print(f"[AI ENGINE] Loaded trained Crack500/CFD Close-Up model: {sel_closeup}")
             except Exception as e:
@@ -110,7 +110,7 @@ class RoadDistressDetector:
             return []
 
         eff_conf = 0.14 if is_surface else confidence_threshold
-        results = active_model(image_path, imgsz=512, conf=eff_conf, iou=0.45, verbose=False)[0]
+        results = active_model(image_path, imgsz=512, conf=eff_conf, iou=0.45, device="cpu", verbose=False)[0]
 
         detections = []
         total_area = max(1, img_h * img_w)
